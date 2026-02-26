@@ -1,0 +1,96 @@
+[Adblock Plus 2.0]
+! Title: Hotstart Default Filters
+! Description: Built-in filter list for Hotstart Ad Blocker
+! Last modified: 2026-02-26
+! Homepage: https://hotstart.app
+
+! ── Common Ad Networks ──────────────────────────
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||google-analytics.com^
+||googletagmanager.com/gtag^$third-party
+||adservice.google.com^
+||pagead2.googlesyndication.com^
+||securepubads.g.doubleclick.net^
+
+! ── Facebook Tracking ───────────────────────────
+||connect.facebook.net/*/fbevents.js
+||facebook.com/tr^$image,third-party
+||pixel.facebook.com^
+
+! ── Other Ad Networks ───────────────────────────
+||ads.yahoo.com^
+||ads.twitter.com^
+||static.ads-twitter.com^
+||amazon-adsystem.com^
+||media.net^$third-party
+||outbrain.com/outbrain.js
+||taboola.com/libtrc^
+||widgets.outbrain.com^
+||cdn.taboola.com^
+||ad.doubleclick.net^
+||adnxs.com^
+||adsrvr.org^
+||rubiconproject.com^
+||pubmatic.com^
+||openx.net^
+||casalemedia.com^
+||criteo.com^$third-party
+||criteo.net^$third-party
+||moatads.com^
+||serving-sys.com^
+||adform.net^
+||smartadserver.com^
+||bidswitch.net^
+||sharethrough.com^
+
+! ── Tracking & Analytics ────────────────────────
+||hotjar.com^$third-party
+||mixpanel.com/track^$third-party
+||amplitude.com^$third-party
+||segment.io^$third-party
+||segment.com/analytics.js^$third-party
+||sentry.io^$third-party
+||newrelic.com^$third-party
+||nr-data.net^$third-party
+||bat.bing.com^
+||clarity.ms^$third-party
+
+! ── Popups & Annoyances ─────────────────────────
+||popads.net^
+||popcash.net^
+||propellerads.com^
+||adcash.com^
+||adf.ly^$third-party
+||shorte.st^$third-party
+
+! ── Common Cosmetic Filters ─────────────────────
+##.ad-banner
+##.ad-container
+##.ad-wrapper
+##.ad-slot
+##.adsbygoogle
+##.ad-placement
+##[id^="google_ads"]
+##[id^="div-gpt-ad"]
+##.sponsored-content
+##.sponsored-post
+##.native-ad
+##.advertisement
+##[data-ad]
+##[data-ad-slot]
+##.ad-unit
+##.ad-block
+##ins.adsbygoogle
+##.dfp-ad
+##.ad-leaderboard
+##.ad-sidebar
+##.sticky-ad
+##.interstitial-ad
+##.banner-ad
+##.video-ad
+##.ad-overlay
+##.ad-footer
+##.promoted-content
+##.monetization

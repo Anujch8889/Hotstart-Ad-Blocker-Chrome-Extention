@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotstart Ad Blocker — Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="options-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">🛡️</span>
+                <h1>Hotstart</h1>
+                <span class="sidebar-version" id="versionText">v1.0.0</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="general">
+                    <span class="nav-icon">⚙️</span>
+                    <span>General</span>
+                </button>
+                <button class="nav-item" data-tab="filters">
+                    <span class="nav-icon">🔒</span>
+                    <span>Filter Lists</span>
+                </button>
+                <button class="nav-item" data-tab="whitelist">
+                    <span class="nav-icon">✅</span>
+                    <span>Whitelist</span>
+                </button>
+                <button class="nav-item" data-tab="custom">
+                    <span class="nav-icon">✏️</span>
+                    <span>Custom Filters</span>
+                </button>
+                <button class="nav-item" data-tab="stats">
+                    <span class="nav-icon">📊</span>
+                    <span>Statistics</span>
+                </button>
+                <button class="nav-item" data-tab="about">
+                    <span class="nav-icon">ℹ️</span>
+                    <span>About</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- General Tab -->
+            <section class="tab-content active" id="tab-general">
+                <h2>General Settings</h2>
+                <div class="settings-group">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Show Badge</label>
+                            <p>Display blocked count on the extension icon</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="showBadge" checked>
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Block Third-Party Requests</label>
+                            <p>Block requests from external domains</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="blockThirdParty" checked>
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Block Trackers</label>
+                            <p>Block known tracking scripts and pixels</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="blockTrackers" checked>
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Cosmetic Filtering</label>
+                            <p>Hide ad elements using CSS rules</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="cosmeticFiltering" checked>
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Data Management</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" id="exportBtn">📤 Export Settings</button>
+                        <button class="btn btn-secondary" id="importBtn">📥 Import Settings</button>
+                        <input type="file" id="importFile" accept=".json" style="display:none">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filter Lists Tab -->
+            <section class="tab-content" id="tab-filters">
+                <h2>Filter Lists</h2>
+                <p class="tab-desc">Enable or disable filter subscriptions. Changes take effect immediately.</p>
+                <div class="filter-lists" id="filterListContainer">
+                    <!-- populated dynamically -->
+                </div>
+            </section>
+
+            <!-- Whitelist Tab -->
+            <section class="tab-content" id="tab-whitelist">
+                <h2>Whitelisted Sites</h2>
+                <p class="tab-desc">Ad blocking is disabled on these sites.</p>
+                <div class="whitelist-input-group">
+                    <input type="text" id="whitelistInput" placeholder="Enter domain (e.g. example.com)"
+                        autocomplete="off">
+                    <button class="btn btn-primary" id="addWhitelistBtn">Add</button>
+                </div>
+                <div class="whitelist-items" id="whitelistContainer">
+                    <!-- populated dynamically -->
+                </div>
+            </section>
+
+            <!-- Custom Filters Tab -->
+            <section class="tab-content" id="tab-custom">
+                <h2>Custom Filters</h2>
+                <p class="tab-desc">Add your own AdBlock-syntax filter rules. One rule per line.</p>
+                <textarea id="customFiltersInput" class="code-editor" rows="15"
+                    placeholder="||ads.example.com^&#10;example.com##.ad-banner&#10;@@||allowed-domain.com^"></textarea>
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="saveCustomBtn">💾 Save Filters</button>
+                    <button class="btn btn-danger" id="clearCustomBtn">🗑️ Clear All</button>
+                </div>
+            </section>
+
+            <!-- Statistics Tab -->
+            <section class="tab-content" id="tab-stats">
+                <h2>Blocking Statistics</h2>
+                <div class="stats-overview">
+                    <div class="stats-big-card">
+                        <span class="stats-big-value" id="optTotalBlocked">0</span>
+                        <span class="stats-big-label">Total Ads Blocked</span>
+                    </div>
+                    <div class="stats-big-card">
+                        <span class="stats-big-value" id="optStartDate">—</span>
+                        <span class="stats-big-label">Tracking Since</span>
+                    </div>
+                </div>
+                <h3>Top Blocked Domains</h3>
+                <div class="top-domains" id="topDomainsContainer">
+                    <p class="empty-state">No data yet</p>
+                </div>
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button class="btn btn-danger" id="resetStatsBtn">🗑️ Reset Statistics</button>
+                </div>
+            </section>
+
+            <!-- About Tab -->
+            <section class="tab-content" id="tab-about">
+                <h2>About Hotstart Ad Blocker</h2>
+                <div class="about-card">
+                    <div class="about-logo">🛡️</div>
+                    <h3>Hotstart Ad Blocker</h3>
+                    <p class="about-version" id="aboutVersion">Version 1.0.0</p>
+                    <p class="about-desc">
+                        A powerful, lightweight ad blocker built with modern architecture principles.
+                        Blocks ads, trackers, and annoyances for a faster, cleaner browsing experience.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">🚀 Fast & Lightweight</div>
+                        <div class="about-feature">🔒 Privacy Focused</div>
+                        <div class="about-feature">🎨 Cosmetic Filtering</div>
+                        <div class="about-feature">📊 Detailed Statistics</div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

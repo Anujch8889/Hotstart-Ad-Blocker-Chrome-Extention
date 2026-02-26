@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=400, initial-scale=1.0">
+  <title>Hotstart Ad Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-icon">🛡️</div>
+        <div class="header-text">
+          <h1>Hotstart</h1>
+          <p class="subtitle">Ad Blocker</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <label class="toggle-switch" id="masterToggle" title="Enable/Disable blocking">
+          <input type="checkbox" id="toggleInput" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="stat-card stat-primary">
+        <div class="stat-value" id="tabBlocked">0</div>
+        <div class="stat-label">Blocked on this page</div>
+      </div>
+      <div class="stat-card stat-secondary">
+        <div class="stat-value" id="totalBlocked">0</div>
+        <div class="stat-label">Total ads blocked</div>
+      </div>
+    </section>
+
+    <!-- Current Site Info -->
+    <section class="site-section">
+      <div class="site-info">
+        <div class="site-icon" id="siteIcon">🌐</div>
+        <div class="site-details">
+          <span class="site-domain" id="siteDomain">Loading...</span>
+          <span class="site-status" id="siteStatus">Protected</span>
+        </div>
+      </div>
+      <button class="btn-whitelist" id="whitelistBtn" title="Toggle whitelist for this site">
+        <span class="btn-icon" id="whitelistIcon">✚</span>
+        <span class="btn-text" id="whitelistText">Whitelist</span>
+      </button>
+    </section>
+
+    <!-- Quick Stats Bar -->
+    <section class="engine-stats">
+      <div class="engine-stat">
+        <span class="engine-stat-value" id="filterCount">0</span>
+        <span class="engine-stat-label">Filters</span>
+      </div>
+      <div class="engine-divider"></div>
+      <div class="engine-stat">
+        <span class="engine-stat-value" id="cosmeticCount">0</span>
+        <span class="engine-stat-label">Cosmetic</span>
+      </div>
+      <div class="engine-divider"></div>
+      <div class="engine-stat">
+        <span class="engine-stat-value" id="engineStatus">Active</span>
+        <span class="engine-stat-label">Status</span>
+      </div>
+    </section>
+
+    <!-- Footer Links -->
+    <footer class="footer">
+      <a href="#" id="optionsLink" class="footer-link">
+        ⚙️ Settings
+      </a>
+      <a href="#" id="rateLink" class="footer-link">
+        ⭐ Rate Us
+      </a>
+      <a href="#" id="shareLink" class="footer-link">
+        📤 Share
+      </a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
